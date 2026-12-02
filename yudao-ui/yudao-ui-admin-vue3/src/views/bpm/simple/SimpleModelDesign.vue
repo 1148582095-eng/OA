@@ -1,0 +1,38 @@
+<template>
+  <div class="h-full">
+    <SimpleProcessDesigner
+      :model-form-id="modelFormId"
+      :model-form-type="modelFormType"
+      :start-user-ids="startUserIds"
+      :start-dept-ids="startDeptIds"
+      @success="handleSuccess"
+      ref="designerRef"
+    />
+  </div>
+</template>
+<script setup lang="ts">
+import { SimpleProcessDesigner } from '@/components/SimpleProcessDesignerV2/src/'
+
+defineOptions({
+  name: 'SimpleModelDesign'
+})
+
+defineProps<{
+  modelName?: string
+  modelFormId?: number
+  modelFormType?: number
+  startUserIds?: number[]
+  startDeptIds?: number[]
+}>()
+
+const emit = defineEmits(['success'])
+
+// 修改成功回调
+const handleSuccess = (data?: any) => {
+  console.info('handleSuccess', data)
+  if (data) {
+    emit('success', data)
+  }
+}
+</script>
+<style lang="scss" scoped></style>

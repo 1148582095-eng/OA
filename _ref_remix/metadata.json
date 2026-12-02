@@ -1,0 +1,8 @@
+{
+  "name": "Remix: PC版-MT-销售业务管理系统",
+  "description": "基于康奈网络MT规范的PC端销售业务管理系统。",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
